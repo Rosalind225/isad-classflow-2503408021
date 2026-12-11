@@ -1,0 +1,127 @@
+[
+  {
+    "id": 1,
+    "stem": "需求分析阶段的核心产出是什么？",
+    "options": [
+      "需求规格说明书",
+      "项目计划",
+      "测试报告",
+      "用户手册"
+    ],
+    "answerIndex": 0,
+    "explanation": "SRS 是需求分析阶段的标志性产出。",
+    "published": true,
+    "publishedAt": "2026-12-11T08:07:00",
+    "stats": {
+      "isEmpty": false,
+      "total": 13,
+      "counted": 12,
+      "invalid": 0,
+      "duplicate": 1,
+      "students": 12,
+      "rosterSize": 12,
+      "absent": 0,
+      "options": [
+        {
+          "index": 0,
+          "label": "A",
+          "text": "需求规格说明书",
+          "count": 8,
+          "pct": 66.7
+        },
+        {
+          "index": 1,
+          "label": "B",
+          "text": "项目计划",
+          "count": 2,
+          "pct": 16.7
+        },
+        {
+          "index": 2,
+          "label": "C",
+          "text": "测试报告",
+          "count": 1,
+          "pct": 8.3
+        },
+        {
+          "index": 3,
+          "label": "D",
+          "text": "用户手册",
+          "count": 1,
+          "pct": 8.3
+        }
+      ],
+      "duplicates": [
+        {
+          "display_name": "张三",
+          "times": 2
+        }
+      ],
+      "maxCount": 8,
+      "answerIndex": 0,
+      "answerLabel": "A",
+      "correctCount": 8,
+      "correctRate": 66.7
+    }
+  },
+  {
+    "id": 2,
+    "stem": "下列哪一项属于非功能需求？",
+    "options": [
+      "学生发弹幕",
+      "教师发布题目",
+      "500 行名单解析耗时 ≤ 1 秒",
+      "导出选课名单"
+    ],
+    "answerIndex": 2,
+    "explanation": "性能指标属于非功能需求。",
+    "published": true,
+    "publishedAt": "2026-12-11T08:12:00",
+    "stats": {
+      "isEmpty": false,
+      "total": 12,
+      "counted": 12,
+      "invalid": 0,
+      "duplicate": 0,
+      "students": 12,
+      "rosterSize": 12,
+      "absent": 0,
+      "options": [
+        {
+          "index": 0,
+          "label": "A",
+          "text": "学生发弹幕",
+          "count": 1,
+          "pct": 8.3
+        },
+        {
+          "index": 1,
+          "label": "B",
+          "text": "教师发布题目",
+          "count": 1,
+          "pct": 8.3
+        },
+        {
+          "index": 2,
+          "label": "C",
+          "text": "500 行名单解析耗时 ≤ 1 秒",
+          "count": 9,
+          "pct": 75
+        },
+        {
+          "index": 3,
+          "label": "D",
+          "text": "导出选课名单",
+          "count": 1,
+          "pct": 8.3
+        }
+      ],
+      "duplicates": [],
+      "maxCount": 9,
+      "answerIndex": 2,
+      "answerLabel": "C",
+      "correctCount": 9,
+      "correctRate": 75
+    }
+  }
+]

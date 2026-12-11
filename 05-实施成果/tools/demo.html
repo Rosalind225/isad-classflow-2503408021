@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassFlow v1.1 离线演示（Mock 云端，不碰生产数据）</title>
+<link rel="stylesheet" href="demo-assets/classflow-base.css">
+<link rel="stylesheet" href="../classflow-addon.css">
+<style>
+  :root{--teal:#0F6E8C}
+  body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#F2F7F8;color:#1B2B32;line-height:1.7}
+  .demo-wrap{max-width:900px;margin:0 auto;padding:28px 20px 120px}
+  h1{font-size:22px;margin:0 0 6px}
+  .lead{color:#5A6B73;font-size:13.5px;margin:0 0 18px}
+  .card{background:#fff;border:1px solid #D5E2E6;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 10px;color:#0E2F3A}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  .demo-btn{border:1px solid #0F6E8C;background:#fff;color:#0F6E8C;border-radius:8px;padding:9px 13px;font-size:13px;cursor:pointer;min-height:40px}
+  .demo-btn:hover{background:#0F6E8C;color:#fff}
+  .demo-btn.primary{background:#0F6E8C;color:#fff}
+  .demo-btn.primary:hover{background:#0b566d}
+  .demo-btn:focus-visible{outline:3px solid #2b8a76;outline-offset:2px}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#F7FBFC;border:1px solid #D5E2E6;border-radius:8px;padding:8px 10px}
+  #demoStatus{font-size:12.5px;color:#5A6B73}
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:12.5px}
+  .kv b{color:#0E2F3A}
+  .hint{font-size:12px;color:#8a5a12;background:#fff8ea;border:1px solid #e8cf8b;border-radius:8px;padding:9px 12px}
+</style>
+</head>
+<body>
+<div class="demo-wrap">
+  <h1>ClassFlow v1.1 · 离线演示台</h1>
+  <p class="lead">本页用 <code>tools/mock-cloud-sdk.js</code> 在内存里模拟云端三表，<b>不连接、不写入任何生产数据</b>；加载的是 <code>05-实施成果/</code> 中真实的 classflow.js / classflow-cloud.js / classflow-core.js / classflow-archive.js。教师演示口令：<code>ISAD-ClassFlow@2026</code>。</p>
+
+  <div class="card">
+    <h2>① 演示顺序（建议按 1→6 点）</h2>
+    <div class="row">
+      <button class="demo-btn primary" id="b1">1. 导入含错误行的名单</button>
+      <button class="demo-btn" id="b2">2. 以学生进入课堂并发弹幕</button>
+      <button class="demo-btn" id="b3">3. 以教师进入并发布 2 道题</button>
+      <button class="demo-btn" id="b4">4. 查看答题统计</button>
+      <button class="demo-btn" id="b5">5. 随机点名 3 轮</button>
+      <button class="demo-btn" id="b6">6. 生成课堂数据归档</button>
+    </div>
+    <p id="demoStatus">待开始。</p>
+  </div>
+
+  <div class="card">
+    <h2>② 断网降级与「定时器不叠加」观测</h2>
+    <div class="row">
+      <button class="demo-btn" id="bFail">切断云端（模拟断网）</button>
+      <button class="demo-btn" id="bRecover">恢复云端</button>
+      <button class="demo-btn" id="bReset">清空模拟数据</button>
+    </div>
+    <div class="kv" style="margin-top:10px">
+      <b>请求总数</b><span id="mTotal">0</span>
+      <b>当前并发</b><span id="mInflight">0</span>
+      <b>最大并发</b><span id="mMax">0</span>
+      <b>失败次数</b><span id="mErr">0</span>
+    </div>
+    <p class="hint">观测要点：轮询运行期间「最大并发」应始终为 1。若出现 2 及以上，说明定时器叠加了；连续断网时会看到失败次数递增、顶部出现降级横幅，恢复后横幅自动收起。</p>
+    <pre class="mono" id="mLog" style="max-height:150px;overflow:auto"></pre>
+  </div>
+
+  <div class="card">
+    <h2>③ 说明</h2>
+    <ul style="margin:0;padding-left:20px;font-size:13px;color:#5A6B73">
+      <li>所有数据都是本页内存里的假数据，刷新即清空。</li>
+      <li>「导入名单」用的是真实 <code>parseRosterText()</code> + <code>core.validateImport()</code>；错误行会标红并给出原始行号。</li>
+      <li>「统计」用的是真实 <code>core.computeStats()</code>；可点「导出统计 CSV」下载带 BOM 的表格。</li>
+      <li>「归档」用的是真实 <code>core.buildArchive()</code>；不填令牌也可「导出 JSON 包」，再用 <code>node tools/unpack-archive.mjs</code> 落盘核验。</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../classflow-core.js"></script>
+<script src="mock-cloud-sdk.js"></script>
+<script src="../classflow-cloud.js"></script>
+<script src="../classflow-archive.js"></script>
+<script src="../classflow.js"></script>
+<script src="demo-driver.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "generator": "ClassFlow v1.1 archive",
+  "sessionId": "20261211-ISAD-14",
+  "room": "ISAD",
+  "场次": "第14次课",
+  "日期": "2026-12-11",
+  "openedAt": "2026-12-11T08:00:00",
+  "closedAt": "2026-12-11T08:40:00",
+  "teacher": "丁老师",
+  "counts": {
+    "学生": 12,
+    "考勤": {
+      "正常": 9,
+      "请假": 1,
+      "缺勤": 1,
+      "迟到": 1,
+      "早退": 0,
+      "其他": 0
+    },
+    "弹幕": 4,
+    "题目": 2,
+    "作答": 25
+  },
+  "privacy": {
+    "studentIdMask": "sha256-10+tail4",
+    "nameMask": "none"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1133,
+      "sha256": "7c0859fbe13f1fe1c7f3aa6b69f26a1d89581e27339eef066f4d89273329bf09"
+    },
+    {
+      "path": "roster.snapshot.json",
+      "bytes": 2924,
+      "sha256": "68070ae144932319fb0b633821197ed69e20e09b832a7764333d75c187f5fccf"
+    },
+    {
+      "path": "attendance.csv",
+      "bytes": 903,
+      "sha256": "b008b8e7445935f6518f1e0d3166751afb554ed264df305ec0c927963f02e5ae"
+    },
+    {
+      "path": "danmaku.jsonl",
+      "bytes": 453,
+      "sha256": "4d072e0d505c7f167013b94ca90b228e4316dbb23b0bfae64d3485960d7a7148"
+    },
+    {
+      "path": "questions.json",
+      "bytes": 2746,
+      "sha256": "809bac33ae1411993d520f4ecbe1f873d766c7b916262f283a9f951ad5206725"
+    },
+    {
+      "path": "answers.csv",
+      "bytes": 2229,
+      "sha256": "02be7011946cd54da2fe5a09da0951b2f2c8ca37298421a990887c4dbfe39595"
+    },
+    {
+      "path": "stats.json",
+      "bytes": 1723,
+      "sha256": "69236ee0aa449ae00c7f623e8764ac7440522811786c01145fd7ea95ae8cc338"
+    }
+  ]
+}
