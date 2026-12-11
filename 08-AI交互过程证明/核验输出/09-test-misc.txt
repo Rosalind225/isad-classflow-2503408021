@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 出勤状态：六态原样保留，未知值回落为「正常」
+ok 1 - 出勤状态：六态原样保留，未知值回落为「正常」
+  ---
+  duration_ms: 2.3133
+  type: 'test'
+  ...
+# Subtest: 名单序列化：专业缺省填「未填写」、序号补齐、状态归一
+ok 2 - 名单序列化：专业缺省填「未填写」、序号补齐、状态归一
+  ---
+  duration_ms: 0.7984
+  type: 'test'
+  ...
+# Subtest: 姓名脱敏：可开关，保留姓氏，最多两个星号
+ok 3 - 姓名脱敏：可开关，保留姓氏，最多两个星号
+  ---
+  duration_ms: 0.4234
+  type: 'test'
+  ...
+# Subtest: 随机十六进制：参数是字节数，返回 2n 个字符，且两次不同
+ok 4 - 随机十六进制：参数是字节数，返回 2n 个字符，且两次不同
+  ---
+  duration_ms: 5.224
+  type: 'test'
+  ...
+# Subtest: 种子随机：同种子同序列，取值落在 [0,1)
+ok 5 - 种子随机：同种子同序列，取值落在 [0,1)
+  ---
+  duration_ms: 1.6984
+  type: 'test'
+  ...
+# Subtest: 点名：同种子同结果，排除已抽中者后换人
+ok 6 - 点名：同种子同结果，排除已抽中者后换人
+  ---
+  duration_ms: 0.379
+  type: 'test'
+  ...
+# Subtest: 归档路径与选项解析：路径规范、坏数据不抛错
+ok 7 - 归档路径与选项解析：路径规范、坏数据不抛错
+  ---
+  duration_ms: 0.4529
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34.9793

@@ -1,0 +1,5 @@
+已生成示例归档包：D:\信息系统分析大二丁家友\期末考试\isad-classflow-2503408XX\05-实施成果\示例归档\classflow-20261211-ISAD-14.json
+会话 ID：20261211-ISAD-14
+文件数：8 → README.md, roster.snapshot.json, attendance.csv, danmaku.jsonl, questions.json, answers.csv, stats.json, manifest.json
+统计：学生 12 / 弹幕 4 / 题目 2 / 作答 25
+第 1 题正确率：66.7%（有效 12 人，重复提交 1 次）

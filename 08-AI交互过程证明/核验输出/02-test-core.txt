@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: sha256Hex 与 node:crypto 结果一致
+ok 1 - sha256Hex 与 node:crypto 结果一致
+  ---
+  duration_ms: 5.9159
+  type: 'test'
+  ...
+# Subtest: 学号必须是 8–12 位数字
+ok 2 - 学号必须是 8–12 位数字
+  ---
+  duration_ms: 0.6283
+  type: 'test'
+  ...
+# Subtest: 全角数字与空格被归一化后仍可识别
+ok 3 - 全角数字与空格被归一化后仍可识别
+  ---
+  duration_ms: 0.3265
+  type: 'test'
+  ...
+# Subtest: 导入校验：重复学号、非法学号、专业缺省、成功/跳过汇总
+ok 4 - 导入校验：重复学号、非法学号、专业缺省、成功/跳过汇总
+  ---
+  duration_ms: 2.2262
+  type: 'test'
+  ...
+# Subtest: 导入校验：追加模式与已存在名单去重
+ok 5 - 导入校验：追加模式与已存在名单去重
+  ---
+  duration_ms: 0.6152
+  type: 'test'
+  ...
+# Subtest: 导入校验：空行不计入跳过原因统计
+ok 6 - 导入校验：空行不计入跳过原因统计
+  ---
+  duration_ms: 0.4571
+  type: 'test'
+  ...
+# Subtest: 答题统计：各选项人数与占比、正确率、重复与无效
+ok 7 - 答题统计：各选项人数与占比、正确率、重复与无效
+  ---
+  duration_ms: 0.7904
+  type: 'test'
+  ...
+# Subtest: 答题统计：无作答时返回空状态而不是报错
+ok 8 - 答题统计：无作答时返回空状态而不是报错
+  ---
+  duration_ms: 0.2592
+  type: 'test'
+  ...
+# Subtest: CSV：BOM、逗号与引号转义
+ok 9 - CSV：BOM、逗号与引号转义
+  ---
+  duration_ms: 0.8873
+  type: 'test'
+  ...
+# Subtest: CSV：统计表头与合计行
+ok 10 - CSV：统计表头与合计行
+  ---
+  duration_ms: 1.3541
+  type: 'test'
+  ...
+# Subtest: 学号脱敏：不可还原、可复算
+ok 11 - 学号脱敏：不可还原、可复算
+  ---
+  duration_ms: 0.7196
+  type: 'test'
+  ...
+# Subtest: 教师口令：哈希校验通过 / 拒绝 / 源码无明文
+ok 12 - 教师口令：哈希校验通过 / 拒绝 / 源码无明文
+  ---
+  duration_ms: 124.2242
+  type: 'test'
+  ...
+# Subtest: 课堂码：有效 / 过期 / 错误
+ok 13 - 课堂码：有效 / 过期 / 错误
+  ---
+  duration_ms: 1.0656
+  type: 'test'
+  ...
+# Subtest: 随机点名：同一 seed 结果可复现
+ok 14 - 随机点名：同一 seed 结果可复现
+  ---
+  duration_ms: 0.8064
+  type: 'test'
+  ...
+# Subtest: 随机点名：排除已抽中者后不会重复
+ok 15 - 随机点名：排除已抽中者后不会重复
+  ---
+  duration_ms: 0.1541
+  type: 'test'
+  ...
+# Subtest: 归档：文件齐全、字段口径正确、不含原始学号
+ok 16 - 归档：文件齐全、字段口径正确、不含原始学号
+  ---
+  duration_ms: 8.5816
+  type: 'test'
+  ...
+# Subtest: Core 版本号可读
+ok 17 - Core 版本号可读
+  ---
+  duration_ms: 0.6838
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 179.3808

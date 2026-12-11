@@ -413,6 +413,8 @@
     else for(var i = 0; i < n; i++) out[i] = Math.floor(Math.random() * 256);
     return out;
   }
+  /* randHex(n)：n 是「字节数」，返回 2n 个十六进制字符。
+     例：randHex(16) → 32 字符（教师口令记录里的 salt 就是它）。 */
   function randHex(n){ return bytesToHex(randBytes(n || 16)); }
 
   /* ---------------- 一次性课堂码（A3 辅助） ---------------- */

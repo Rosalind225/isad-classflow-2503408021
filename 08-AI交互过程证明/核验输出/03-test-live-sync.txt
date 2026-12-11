@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: poll：任务串行执行，任何时刻并发不超过 1
+ok 1 - poll：任务串行执行，任何时刻并发不超过 1
+  ---
+  duration_ms: 845.3967
+  type: 'test'
+  ...
+# Subtest: poll：连续失败按指数退避，且封顶
+ok 2 - poll：连续失败按指数退避，且封顶
+  ---
+  duration_ms: 914.8456
+  type: 'test'
+  ...
+# Subtest: poll：失败后恢复会触发 onRecover 且计数归零
+ok 3 - poll：失败后恢复会触发 onRecover 且计数归零
+  ---
+  duration_ms: 436.9014
+  type: 'test'
+  ...
+# Subtest: poll：kick() 可立刻补拉一次
+ok 4 - poll：kick() 可立刻补拉一次
+  ---
+  duration_ms: 125.1588
+  type: 'test'
+  ...
+# Subtest: 教师身份 120 分钟后失效
+ok 5 - 教师身份 120 分钟后失效
+  ---
+  duration_ms: 0.7717
+  type: 'test'
+  ...
+# Subtest: 教师口令：正确通过、错误拒绝
+ok 6 - 教师口令：正确通过、错误拒绝
+  ---
+  duration_ms: 62.9279
+  type: 'test'
+  ...
+# Subtest: 源码中不存在明文口令与明文比对
+ok 7 - 源码中不存在明文口令与明文比对
+  ---
+  duration_ms: 0.4786
+  type: 'test'
+  ...
+# Subtest: 身份写入 localStorage 时不含口令
+ok 8 - 身份写入 localStorage 时不含口令
+  ---
+  duration_ms: 0.2416
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2401.214
