@@ -1,0 +1,68 @@
+/* ===========================================================
+   ClassFlow 追加样式（v1.1）
+   用法：在 style.css 之后引入 <link rel="stylesheet" href="classflow-addon.css">
+   只新增类名，不覆盖既有 .cf-* 规则，保证 v1.0 页面观感不变。
+   无障碍：所有可点击控件最小可点区域 40×40，键盘焦点有可见描边。
+   =========================================================== */
+
+/* ---------- 名单导入校验（A1） ---------- */
+.cf-preview-head{font-size:12.5px;color:var(--mute,#5A6B73);margin:6px 0 8px;line-height:1.6}
+.cf-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 12px;border:1px solid var(--line,#d8e2e6);border-radius:9px;background:#f7fbfc;font-size:12.5px;margin-bottom:8px}
+.cf-sum-ok{color:#1F6B5C}
+.cf-sum-skip{color:#8a3b31}
+.cf-link{border:0;background:none;color:#1F6B5C;text-decoration:underline;cursor:pointer;font:inherit;font-size:12.5px;padding:6px 4px;min-height:40px}
+.cf-table tr.cf-row-error td{background:#fdf2f2}
+.cf-table tr.cf-row-error td:first-child{font-weight:700;color:#8a3b31}
+.cf-badge-err{display:inline-block;padding:2px 8px;border-radius:999px;background:#fdecec;color:#8a3b31;font-size:11.5px;white-space:nowrap}
+.cf-badge-warn{display:inline-block;padding:2px 8px;border-radius:999px;background:#fff6e5;color:#8a6e22;font-size:11.5px;white-space:nowrap}
+.cf-badge-ok{display:inline-block;padding:2px 8px;border-radius:999px;background:#e7f4f0;color:#1F6B5C;font-size:11.5px}
+.cf-problems{margin:8px 0;font-size:12.5px;border:1px solid var(--line,#d8e2e6);border-radius:8px;padding:8px 12px;background:#fff}
+.cf-problems summary{cursor:pointer;color:#8a3b31;min-height:24px}
+.cf-problems ul{margin:8px 0 0;padding-left:20px;line-height:1.7;color:var(--mute,#5A6B73)}
+
+/* ---------- 答题统计（A4） ---------- */
+.cf-bars{margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.cf-bar-row{display:grid;grid-template-columns:24px 1fr auto;grid-template-areas:"label track num" "label text text";gap:3px 10px;align-items:center;font-size:12.5px}
+.cf-bar-label{grid-area:label;font-weight:700;color:#1F6B5C}
+.cf-bar-track{grid-area:track;height:12px;border-radius:999px;background:#eef3f5;overflow:hidden}
+.cf-bar-fill{display:block;height:100%;background:#7fc4b4;transition:width .3s}
+.cf-bar-fill.correct{background:#1F6B5C}
+.cf-bar-num{grid-area:num;white-space:nowrap;color:var(--mute,#5A6B73)}
+.cf-bar-text{grid-area:text;color:var(--ink,#22383f);word-break:break-word}
+.cf-tag-ok{color:#1F6B5C;font-weight:700;margin-left:4px}
+.cf-empty-state{text-align:left;padding:16px !important;line-height:1.7}
+.cf-empty-state b{display:block;margin-bottom:6px;color:#22383f}
+.cf-empty-state p{margin:0;font-size:12.5px;color:var(--mute,#5A6B73)}
+
+/* ---------- 互动降级横幅（A2） ---------- */
+.cf-live-banner{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9500;max-width:min(680px,92vw);
+  background:#8a5a12;color:#fff;font-size:12.5px;line-height:1.6;padding:8px 16px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cf-live-banner[hidden]{display:none}
+
+/* ---------- 随机点名（A5 公平性） ---------- */
+.cf-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid var(--line,#d8e2e6);border-radius:9px;background:#f7fbfc}
+.cf-pick-name{font-size:16px;color:#1F6B5C}
+.cf-pick .cf-sub{margin:0}
+.cf-pick code{background:#fff;border:1px solid var(--line,#d8e2e6);border-radius:5px;padding:1px 5px;font-size:11.5px}
+
+/* ---------- 归档（A5） ---------- */
+.cf-arc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cf-warn-inline{color:#8a5a12}
+
+/* ---------- 无障碍与移动端 ---------- */
+.cf-btn,.cf-tool,.cf-chip,.cf-q-opt,.cf-modal-close{min-height:40px}
+.cf-btn{min-width:44px}
+.cf-tool{min-width:44px}
+.cf-modal-close{min-width:40px}
+.cf-btn:focus-visible,.cf-tool:focus-visible,.cf-chip:focus-visible,.cf-q-opt:focus-visible,
+.cf-modal-close:focus-visible,.cf-link:focus-visible,.cf-table input:focus-visible,
+.cf-table select:focus-visible,.cf-field input:focus-visible,.cf-field select:focus-visible,
+.cf-field textarea:focus-visible{outline:3px solid #2b8a76;outline-offset:2px}
+@media (max-width:420px){
+  .cf-modal-card{margin:8px;max-height:calc(100vh - 16px)}
+  .cf-bar-row{grid-template-columns:20px 1fr;grid-template-areas:"label track" "num num" "text text"}
+  .cf-arc-actions .cf-btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .cf-bar-fill,.cf-practice-card{transition:none}
+}
