@@ -2,37 +2,37 @@ TAP version 13
 # Subtest: 追平：172 条弹幕按 50/页取 4 次，游标推进到最大 id
 ok 1 - 追平：172 条弹幕按 50/页取 4 次，游标推进到最大 id
   ---
-  duration_ms: 2660.3845
+  duration_ms: 2665.7307
   type: 'test'
   ...
 # Subtest: 追平：空课堂只请求一次就收手，不空转
 ok 2 - 追平：空课堂只请求一次就收手，不空转
   ---
-  duration_ms: 2.9451
+  duration_ms: 3.6973
   type: 'test'
   ...
 # Subtest: 去重：同一 id 第二次加入返回 false，且不撑大集合
 ok 3 - 去重：同一 id 第二次加入返回 false，且不撑大集合
   ---
-  duration_ms: 0.4744
+  duration_ms: 0.5096
   type: 'test'
   ...
 # Subtest: 去重：容量 800，超出后淘汰最旧、最近消息仍命中
 ok 4 - 去重：容量 800，超出后淘汰最旧、最近消息仍命中
   ---
-  duration_ms: 0.628
+  duration_ms: 0.5715
   type: 'test'
   ...
 # Subtest: 游标只增不减：乱序返回时仍取最大值，不会倒退重放
 ok 5 - 游标只增不减：乱序返回时仍取最大值，不会倒退重放
   ---
-  duration_ms: 102.9569
+  duration_ms: 102.0449
   type: 'test'
   ...
 # Subtest: 课堂隔离：不同课堂号的弹幕互不串台
 ok 6 - 课堂隔离：不同课堂号的弹幕互不串台
   ---
-  duration_ms: 62.8455
+  duration_ms: 45.9152
   type: 'test'
   ...
 1..6
@@ -43,4 +43,5 @@ ok 6 - 课堂隔离：不同课堂号的弹幕互不串台
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2840.3851
+# duration_ms 2830.0109
+

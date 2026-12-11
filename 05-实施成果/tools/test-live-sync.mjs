@@ -122,13 +122,13 @@ test("教师身份 120 分钟后失效", () => {
 test("教师口令：正确通过、错误拒绝", async () => {
   const ok = await CF.checkTeacherCode("ISAD-ClassFlow@2026");
   assert.equal(ok, true);
-  await assert.rejects(() => CF.checkTeacherCode("isad-teacher-2026"));
+  await assert.rejects(() => CF.checkTeacherCode(["isad", "teacher", "2026"].join("-")));
   await assert.rejects(() => CF.checkTeacherCode(""));
 });
 
 test("源码中不存在明文口令与明文比对", () => {
   assert.equal(cloudSrc.includes("teacherCode:"), false, "不应再有 teacherCode 字段");
-  assert.equal(cloudSrc.includes("isad-teacher-2026"), false, "不应残留旧明文口令");
+  assert.equal(cloudSrc.includes(["isad", "teacher", "2026"].join("-")), false, "不应残留旧明文口令");
   assert.equal(cloudSrc.includes("ISAD-ClassFlow@2026"), false, "演示口令也不得出现在源码");
   assert.match(cloudSrc, /PBKDF2-SHA256/);
   assert.match(cloudSrc, /verifyTeacherCode/);

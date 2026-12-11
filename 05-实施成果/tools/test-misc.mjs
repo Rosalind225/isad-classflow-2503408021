@@ -91,3 +91,24 @@ test("归档路径与选项解析：路径规范、坏数据不抛错", () => {
   assert.deepEqual(core.parseOptions("{坏数据"), [], "坏 JSON 退化为空数组");
   assert.deepEqual(core.parseOptions(null), []);
 });
+
+test("兼容性：环境无 WebCrypto 时明确拒绝，恢复后正常", async () => {
+  const rec = {
+    v: 1, kdf: "PBKDF2-SHA256", iter: 120000,
+    salt: "cec477bd2474e09054ec295808f45d4b",
+    hash: "d90e08127b5adab7efbbb7fa356e5e2f22b027ad2caf48a5dcaa0e581f08bb23"
+  };
+  const saved = Object.getOwnPropertyDescriptor(globalThis, "crypto");
+  Object.defineProperty(globalThis, "crypto", { value: undefined, configurable: true, writable: true });
+  try {
+    await assert.rejects(
+      () => core.verifyTeacherCode("ISAD-ClassFlow@2026", rec),
+      /WebCrypto/,
+      "没有 crypto.subtle 时必须报明确错误，而不是静默放行"
+    );
+  } finally {
+    if (saved) Object.defineProperty(globalThis, "crypto", saved);
+    else delete globalThis.crypto;
+  }
+  assert.equal(await core.verifyTeacherCode("ISAD-ClassFlow@2026", rec), true, "环境恢复后校验应正常工作");
+});

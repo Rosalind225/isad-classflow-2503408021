@@ -2,55 +2,55 @@ TAP version 13
 # Subtest: 仓库地址必须可配置：无硬编码 owner/repo，默认空值
 ok 1 - 仓库地址必须可配置：无硬编码 owner/repo，默认空值
   ---
-  duration_ms: 2.1301
+  duration_ms: 2.4053
   type: 'test'
   ...
 # Subtest: 未配置仓库时 repoApi() 必须抛错而不是打到默认仓库
 ok 2 - 未配置仓库时 repoApi() 必须抛错而不是打到默认仓库
   ---
-  duration_ms: 0.3272
+  duration_ms: 0.2639
   type: 'test'
   ...
 # Subtest: 运行时源码不得残留调试输出
 ok 3 - 运行时源码不得残留调试输出
   ---
-  duration_ms: 0.4382
+  duration_ms: 0.3824
   type: 'test'
   ...
 # Subtest: 四个运行时脚本语法检查全部通过（node --check）
 ok 4 - 四个运行时脚本语法检查全部通过（node --check）
   ---
-  duration_ms: 616.5724
+  duration_ms: 629.677
   type: 'test'
   ...
 # Subtest: 源码与样式里不得出现 GitHub 令牌明文形态
 ok 5 - 源码与样式里不得出现 GitHub 令牌明文形态
   ---
-  duration_ms: 1.0216
+  duration_ms: 1.8059
   type: 'test'
   ...
 # Subtest: 无障碍与移动端可用性样式在位
 ok 6 - 无障碍与移动端可用性样式在位
   ---
-  duration_ms: 0.3191
+  duration_ms: 0.3676
   type: 'test'
   ...
 # Subtest: 悬浮条保留原有五项能力并新增归档入口
 ok 7 - 悬浮条保留原有五项能力并新增归档入口
   ---
-  duration_ms: 0.8115
+  duration_ms: 0.6403
   type: 'test'
   ...
 # Subtest: 核心层版本与 SCHEMA 版本可追溯
 ok 8 - 核心层版本与 SCHEMA 版本可追溯
   ---
-  duration_ms: 0.195
+  duration_ms: 0.224
   type: 'test'
   ...
 # Subtest: 归档字段口径与 D4 文档一致（脱敏字段名）
 ok 9 - 归档字段口径与 D4 文档一致（脱敏字段名）
   ---
-  duration_ms: 0.7804
+  duration_ms: 0.823
   type: 'test'
   ...
 1..9
@@ -61,4 +61,5 @@ ok 9 - 归档字段口径与 D4 文档一致（脱敏字段名）
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 644.9676
+# duration_ms 656.6454
+

@@ -1,8 +1,4 @@
-# 语法检查（node --check）
-执行时间：2026-12-11 20:12:44
-命令：node --check classflow.js / classflow-cloud.js / classflow-core.js / classflow-archive.js
-
-[classflow.js] OK（退出码 0）
-[classflow-cloud.js] OK（退出码 0）
-[classflow-core.js] OK（退出码 0）
-[classflow-archive.js] OK（退出码 0）
+OK   classflow.js
+OK   classflow-core.js
+OK   classflow-cloud.js
+OK   classflow-archive.js
