@@ -35,7 +35,7 @@
 - `poll(task, ms, hooks)` 改为返回控制器 `{stop, kick, isRunning, failCount}`
 
 **工具与测试（`tools/`）**
-- `test-core.mjs`（17）、`test-live-sync.mjs`（8）、`test-dedup.mjs`（6）、`test-static.mjs`（9）、`test-misc.mjs`（7）——共 **47 条**，零第三方依赖
+- `test-core.mjs`（17）、`test-live-sync.mjs`（8）、`test-dedup.mjs`（6）、`test-static.mjs`（9）、`test-misc.mjs`（8）——共 **48 条**，零第三方依赖
 - `mock-cloud-sdk.js`（内存 Mock：`createWorkBuddyCloud → database.from().insert/update/select` 链式）
 - `demo.html` + `demo-driver.js`（离线演示台，含失败注入与恢复按钮）
 - `bench-parse.mjs`（NFR-01 性能基准）、`make-teacher-record.mjs`（生成口令记录）、`sample-archive.mjs`（样例归档包）、`unpack-archive.mjs`（解包并逐文件校验）
@@ -88,3 +88,39 @@
 2. **云端**：`cf_danmaku / cf_questions / cf_answers` 结构未改，仅新增索引与 CHECK 约束；不执行新 DDL 时旧版前端仍可运行，但归档功能不可用（缺 `cf_session_archive`）。
 3. **存储**：`localStorage` 三个键（`isad_classflow_roster_v1` / `isad_classflow_live_identity_v1` / `isad_classflow_github_repo_v1`）沿用 v1.0 命名，v1.0 的名单缓存可直接复用；身份记录新增 `verifiedAt` 字段，旧记录因缺该字段会被判为失效，需重新验证教师口令（安全考量，符合预期）。
 4. **依赖**：新增对 `classflow-core.js` 的强依赖，`<script>` 顺序必须为 `core → cloud → archive → classflow`。
+---
+
+## 验证命令与结果
+
+> 对应评分点 C 的第 2 要素「CHANGELOG 记录改动文件、改动原因、验证命令与结果」。
+> 全部命令在 `05-实施成果/` 下执行，零第三方依赖；输出原文见 `08-AI交互过程证明/核验输出/`。
+
+| 改动范围 | 验证命令 | 结果 | 输出文件 |
+| --- | --- | --- | --- |
+| 四个运行时脚本语法 | `node --check classflow.js`（及 cloud/core/archive） | 4/4 OK | `01-node-check.txt` |
+| 名单校验 / 统计 / CSV / 脱敏 / 口令 / 点名 / 归档结构 | `node tools/test-core.mjs` | 17 tests / **17 pass** / 0 fail | `02-test-core.txt` |
+| 轮询串行、退避封顶、恢复、身份 120 分钟、源码无明文 | `node tools/test-live-sync.mjs` | 8 / **8 pass** | `03-test-live-sync.txt` |
+| 弹幕去重、分页追平、游标、课堂隔离 | `node tools/test-dedup.mjs` | 6 / **6 pass** | `06-test-dedup.txt` |
+| 无硬编码仓库、无调试输出、无障碍样式、六按钮、字段口径 | `node tools/test-static.mjs` | 9 / **9 pass** | `07-test-static.txt` |
+| 状态归一、名单序列化、姓名脱敏、种子随机、无 WebCrypto 降级 | `node tools/test-misc.mjs` | 8 / **8 pass** | `09-test-misc.txt` |
+| v1.0 原有五类功能（名单/考勤/上传/弹幕/练习） | `node tools/check-regression.mjs` | 10 项 **全 PASS** | `10-regression.txt` |
+| 500 行导入性能 | `node tools/bench-parse.mjs` | 中位 **3.06 ms**（阈值 1000 ms） | `08-bench-parse.txt` |
+| 归档包结构 | `node tools/sample-archive.mjs` | 8 文件 / 12 学生 / 4 弹幕 / 2 题 / 25 作答 | `04-sample-archive.txt` |
+| 归档可解包、可校验 | `node tools/unpack-archive.mjs "示例归档\classflow-20261211-ISAD-14.json" "示例归档"` | 7 个数据文件指纹**全通过**，0 异常 | `05-unpack-verify.txt` |
+
+**合计**：48 条自动化用例全通过 + 10 项回归全 PASS + 4 份 CLI 输出。
+
+---
+
+## 过程化课堂数据入仓口径（路径 / 格式 / 字段 / 频率）
+
+| 要素 | 口径 |
+| --- | --- |
+| 路径 | `课堂数据/<会话ID>/`，会话ID = `YYYYMMDD-<课堂号>-<场次序号>` |
+| 格式 | 8 个纯文本文件：`manifest.json`、`README.md`、`roster.snapshot.json`、`attendance.csv`（UTF-8 BOM）、`danmaku.jsonl`（一行一条）、`questions.json`、`answers.csv`、`stats.json` |
+| 字段 | 名单：`序号 / 学号指纹 / 学号后四位 / 姓名 / 专业 / 状态 / 备注 / 归档时间`；答卷：`题目ID / 题干 / 作答人 / 选项 / 判定 / 提交时间 / 是否重复提交`；统计：`选项[{label,text,count,pct}] / 作答人数 / 正确率 / 重复提交 / 无效选项` |
+| 频率 | 下课时全量 1 次；课中可选每 5 分钟增量 1 次（只增不改） |
+| 提交规则 | 先数据文件、后 `manifest.json`；同路径覆盖（先取 sha 再 PUT），重跑幂等 |
+| 隐私 | 原始学号不落盘，只存 sha256 前 10 位 + 后四位；姓名可脱敏（`张*`）；PAT 不入库 |
+
+详见 `04-详细设计.md` §1.5 与 `07-部署交付.md` §3。
