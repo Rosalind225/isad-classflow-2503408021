@@ -2,3 +2,6 @@
 .DS_Store
 node_modules/
 __pycache__/
+
+# 本地一次性工具（改学号姓名用），不进交付仓库
+/tools/
