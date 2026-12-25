@@ -100,6 +100,8 @@
       ];
       for(var i = 0; i < qs.length; i++){ await cloud.publishQuestion(qs[i]); }
       await seedAnswers(cloud);
+      /* 模拟 12 名学生作答结束后，身份切回教师，避免面板停在学生视角 */
+      await cloud.setIdentity("teacher", "ISAD", "丁老师", {verifiedAt: Date.now()});
       await sleep(300);
       if(byId("cfLiveQuestionList")) await refreshPanel();
       status("已发布 2 道题并写入 12 名学生的模拟作答（含 1 次重复提交）。");
